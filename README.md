@@ -1,16 +1,14 @@
 # Face-Aligned Montage · 人脸对齐快剪工具链
 
 <!-- series:head 由 syydaniel/skills 生成，请到那边改 -->
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/syydaniel/syydaniel/main/assets/banner/face-aligned-montage-dark.svg"><img src="https://raw.githubusercontent.com/syydaniel/syydaniel/main/assets/banner/face-aligned-montage-light.svg" width="100%" alt="人脸对齐快剪：几百张照片卡着拍子切，眼睛不挪位"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/syydaniel/syydaniel/main/assets/banner/face-aligned-montage-dark.svg"><img src="https://raw.githubusercontent.com/syydaniel/syydaniel/main/assets/banner/face-aligned-montage-light.svg" width="100%" alt="人脸对齐快剪：按音乐节拍剪人脸，眼睛位置不动"></picture>
 <!-- /series:head -->
 
-> 两百多张脸，眼睛没挪过地方。
+把同一个人的几百段自拍视频和照片，按音乐节拍快速剪在一起，眼睛、鼻尖、嘴角和下巴始终停在画面的同一个位置。剪辑由脚本在 DaVinci Resolve 里完成，结尾是砖墙碎裂、留白、粒子重聚、虫洞穿越和中英文标题。
 
-把几百段自拍视频和照片里的同一张脸，按音乐节拍快切，五官（眼睛、鼻尖、嘴角、下巴）始终钉在画面同一个位置。剪辑在 DaVinci Resolve 里由脚本搭建，结尾是砖墙碎裂、留白、粒子重聚、虫洞穿越和中英文标题。
+仓库里还有另一套流程，用来做 4 分钟左右的竖屏讲解视频，介绍上面这段开场是怎么做出来的。画面用 canvas 逐帧渲染，配音和配乐用本机模型生成。
 
-仓库里还有第二条流水线：用一个确定性的 canvas 渲染器，加本地语音和音乐模型，做一条 4 分钟的竖屏"幕后讲解"视频，讲清楚上面这条开场是怎么做出来的。
-
-**这里有代码、教程、分析、提示词，以及作者公开的派生数据**（关键点、剪辑表、素材清单、节拍、合成音色、生成的配乐和配音，见 [dataset/](dataset/)）。**不含**任何原始照片和视频，也不含由它们导出的图片或帧。你需要用自己的素材跑。
+这里有代码、教程、分析、提示词，还有我公开的派生数据：关键点、剪辑表、素材清单、节拍、合成音色、生成的配乐和配音，都在 [dataset/](dataset/)。原始照片和视频不在里面，由它们导出的图片和帧也不在，你需要用自己的素材跑。
 
 [English summary](#english-summary)
 
@@ -24,13 +22,13 @@
 | 什么电脑 | Mac |
 | 看视频 | [B 站主页](https://space.bilibili.com/437321627) |
 
-装它，或者更新它（已经装过的会更新到最新，你自己的配置不会动）：
+装它，或者更新它（装过的会更新到最新版，你的配置不会动）：
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/syydaniel/skills/main/install.sh | bash -s -- face-aligned-montage
 ```
 
-<sub>**Face-Aligned Montage.** Cuts hundreds of photos and clips to the beat with the eyes pinned in place. Needs: DaVinci Resolve, Python and your own footage. Runs on: Mac.</sub>
+<sub>**Face-Aligned Montage.** Cuts hundreds of clips and photos of one face to the beat, with the eyes kept in the same spot. Needs: DaVinci Resolve, Python and your own footage. Runs on: Mac.</sub>
 <!-- /series:card -->
 
 ## 做出来是什么样
