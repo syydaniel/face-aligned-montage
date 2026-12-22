@@ -43,9 +43,9 @@ def setg(t0, t1, v): gain[max(0, int(t0 * SR)):min(N, int(t1 * SR))] = v
 setg(0, b0 + 2.0, 0); ramp(b0, b0 + 2.0, 0, 0.42)
 ms, me = L['music1']['t0'] - 0.3, SC['music']['t1']                            # opening audio under the waveform scene
 ramp(ms - 0.6, ms, 0.42, 0.06); setg(ms, me - 0.3, 0.06); ramp(me - 0.3, me + 0.8, 0.06, 0.42)
-bs, pe = L['end3']['t0'] - 0.3, L['end4']['t1'] + 1.5                          # break -> silent pause -> tunnel
-ramp(bs - 0.5, bs, 0.42, 0.2); setg(bs, L['end4']['t1'], 0.2); ramp(L['end4']['t1'], L['end4']['t1'] + 0.25, 0.2, 0.0); setg(L['end4']['t1'] + 0.25, SC['tunnel']['t0'] + 5.2, 0.0)
-t5 = L['end5']['t0'] - 0.3; ramp(L['end6']['t0'] - 0.6, L['end6']['t0'] + 0.6, 0.0, 0.42)
+bs, t5 = L['end3']['t0'] - 0.3, L['end5']['t0'] - 0.3                          # break -> pause -> tunnel: the bed drops lower but keeps playing until the opening's own audio takes over
+ramp(bs - 0.5, bs, 0.42, 0.2); setg(bs, t5 - 0.3, 0.2); ramp(t5 - 0.3, t5 + 0.25, 0.2, 0.0); setg(t5 + 0.25, SC['tunnel']['t0'] + 5.2, 0.0)
+ramp(L['end6']['t0'] - 0.6, L['end6']['t0'] + 0.6, 0.0, 0.42)
 fo0, fo1 = SC['full']['open_t0'], SC['full']['open_t1']; ramp(L['full']['t0'] - 0.5, fo0, 0.42, 0.0); setg(fo0, fo1, 0.0); ramp(fo1, fo1 + 1.2, 0.0, 0.36)
 ramp(TL['total'] - 2.5, TL['total'], 0.36, 0.0)
 duck = 1 - 0.55 * vact                                                           # voice ducking
@@ -102,8 +102,6 @@ for k in range(5): tick(f2 + k * 0.6, 5200, 0.05, 0.02)
 chime(L['fail2']['t0'] + 2.8, 880, 0.04)
 whoosh(L['fail4']['t0'] + 1.6, 1.4, 0.03)
 tick(L['cta1']['t0'] + 2.2, 1500, 0.06); tick(L['cta1']['t0'] + 2.9, 1500, 0.06); tick(L['cta2']['t0'] + 2.4, 1900, 0.08); chime(L['cta2']['t0'] + 2.45, 1568, 0.03)
-# faint room tone through the deliberate pause, so the silence reads as intended
-pt0, pt1 = L['end4']['t1'] + 0.1, SC['tunnel']['t0'] + 0.4; rt = bp(noise(pt1 - pt0), 60, 400) * 0.6; xx = np.linspace(0, np.pi, len(rt)); rt *= (np.sin(xx) ** 0.5)[:, None]; put(fx, rt, pt0, 0.012)
 # ---- sum, master ----
 mix = vo + bed + op + fx
 mix = sosfilt(butter(1, 30, 'hp', fs=SR, output='sos'), mix, axis=0).astype(np.float32)
@@ -112,5 +110,5 @@ pk = np.abs(mix).max(); lim = 10 ** (-2.2 / 20)
 if pk > lim:   # soft knee limiter
     a = np.abs(mix); gr = np.minimum(1, lim / np.maximum(a, 1e-9)); w = int(0.004 * SR); gr = np.minimum.accumulate(gr[::-1])[::-1] if False else gr
     gm = np.convolve(gr.min(1), np.ones(w) / w, 'same'); gm = np.minimum(gm, gr.min(1)); mix *= gm[:, None]
-sf.write(R + os.environ.get('MIX_OUT', '/out/mix.wav'), mix, SR, subtype='PCM_24')
+OUT = R + os.environ.get('MIX_OUT', '/out/mix.wav'); os.makedirs(os.path.dirname(OUT), exist_ok=True); sf.write(OUT, mix, SR, subtype='PCM_24')
 print('LUFS in', round(lu, 1), 'peak', round(20 * np.log10(np.abs(mix).max()), 2), 'dur', round(len(mix) / SR, 2))

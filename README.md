@@ -46,7 +46,7 @@ flowchart LR
     B2 --> B3[timeline.json<br/>唯一时间来源]
     B4[ACE-Step 配乐] --> B6
     B3 --> B5[canvas 确定性渲染<br/>Playwright 多页捕获]
-    B5 --> B6[混音：躲避 + 原声同步 + 留白]
+    B5 --> B6[混音：躲避 + 原声同步]
     B6 --> B7[竖屏成片 + 封面 + 发布文案]
   end
   A11 -.真实数据.-> B5
@@ -59,8 +59,9 @@ git clone https://github.com/syydaniel/face-aligned-montage
 cd face-aligned-montage
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-bash scripts/download_models.sh            # YuNet, SFace, MediaPipe FaceLandmarker 到 $MONTAGE_ROOT/work/models
 cp config.example.env .env && $EDITOR .env  # 填好下面这些路径
+set -a; source .env; set +a                 # 每开一个新终端都要来一次
+bash scripts/download_models.sh             # YuNet, SFace, MediaPipe FaceLandmarker 到 $MONTAGE_ROOT/work/models
 ```
 
 | 环境变量 | 含义 |
@@ -69,9 +70,9 @@ cp config.example.env .env && $EDITOR .env  # 填好下面这些路径
 | `MONTAGE_ROOT` | 开场流水线的工作目录，里面会生成 `work/`、`assets/`、`cache/`、`out/` |
 | `MONTAGE_SOURCES_CSV` | 素材清单 CSV，列：`cid,path,dur,date,verdict`，`verdict` 为 `是我` 的行会被扫描 |
 | `MONTAGE_PHOTOS` | 照片文件夹（JPG） |
-| `MONTAGE_REF_FACE` | 一张清晰的正脸照，用于只保留这个人（身份过滤） |
+| `MONTAGE_REF_FACE` | 清晰的正脸照，用于只保留这个人（身份过滤）。可以写几张，用逗号隔开，最清楚的放第一张 |
 | `MONTAGE_OUT` / `MONTAGE_FINAL` | 成片输出目录 / 成片文件 |
-| `EXPLAINER_ROOT` | 讲解视频的工作目录 |
+| `EXPLAINER_ROOT` | 讲解视频的目录，就是仓库里的 `explainer/` |
 | `VOICE_DIR` / `VOICE` | 克隆音色的参考音频和文本（`<VOICE>.wav` + `<VOICE>.txt`） |
 | `EXPLAINER_BED` | 讲解视频的配乐文件 |
 | `ACESTEP_DIR` | ACE-Step 1.5 的安装目录 |
@@ -109,7 +110,7 @@ cp config.example.env .env && $EDITOR .env  # 填好下面这些路径
 ## 目录
 
 ```text
-pipeline/              开场流水线（upstream/u1 到 u5，然后 00 到 14 按顺序跑）
+pipeline/              开场流水线（先跑 upstream/u1 到 u5，再跑 00 到 14；不是按编号从头跑到尾，顺序见 docs/02）
   upstream/            从整个视频库找出本人素材：扫描、采样、身份比对、清单、热图
   resolve/             在 Resolve 里执行的脚本：build / fx / fx3d / final / sapphire
   three/               three.js 砖墙→隧道场景、逐帧捕获服务器、音频转节拍

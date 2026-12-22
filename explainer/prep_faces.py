@@ -10,6 +10,7 @@ import numpy as np, cv2, mediapipe as mp
 from mediapipe.tasks import python as mpp
 from mediapipe.tasks.python import vision
 C = MROOT; O = XROOT + '/data'; S = 0.25
+os.makedirs(O + '/faces', exist_ok=True)
 fa = {}
 for f in glob.glob(C + '/work/face_align_*.json') + glob.glob(C + '/work/face_photos_*.json'): fa.update(json.load(open(f)))
 CL = json.load(open(C + '/work/open_cutlist.json')); TPL = {k: [v[0] * S, v[1] * S] for k, v in CL['template'].items()}

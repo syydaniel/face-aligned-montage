@@ -10,10 +10,10 @@ import os
 LANG = os.environ.get('LANG_TL', 'zh')
 if LANG == 'en':
     from lines_en import LINES, ORDER
-    CH = json.load(open(R + '/vo/EN_A_vlog_male/choice.json'))
+    CH = json.load(open(R + '/vo/' + os.environ.get('VOICE', 'EN_A_vlog_male') + '/choice.json'))
 else:
     from lines import LINES, ORDER
-    CH = json.load(open(R + '/vo/D_lazy_male/choice.json'))
+    CH = json.load(open(R + '/vo/' + os.environ.get('VOICE', 'D_lazy_male') + '/choice.json'))   # same VOICE as vo/tts.py
 OPEN_DUR = 33.81
 CHAP = dict(hook=None, why='01 起因', ghost='02 认脸', mesh='02 认脸', align='03 对齐', gate='04 筛选', loop='04 回测', light='05 光线', music='06 节拍',
             edit='07 搭建', pip='08 花样', split='08 花样', **{'3d': '08 花样'}, wall='09 结尾', **{'break': '09 结尾'}, tunnel='09 结尾', fail='10 翻车', flow='11 回顾', full='完整版', cta=None)

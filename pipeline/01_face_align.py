@@ -9,7 +9,8 @@ SHARD, NSH = (int(sys.argv[1]), int(sys.argv[2])) if len(sys.argv) > 2 else (0, 
 ROOT = MROOT
 det = cv2.FaceDetectorYN.create(ROOT + '/work/models/yunet.onnx', '', (320, 320), 0.6, 0.3, 500)
 rec = cv2.FaceRecognizerSF.create(ROOT + '/work/models/sface.onnx', '')
-ref_img = cv2.imread(os.environ['MONTAGE_REF_FACE'])   # one clear frontal photo of the person to keep; det.setInputSize((ref_img.shape[1], ref_img.shape[0])); _, fs = det.detect(ref_img)
+ref_img = cv2.imread(os.environ['MONTAGE_REF_FACE'].split(',')[0])   # one clear frontal photo of the person to keep (u3 takes several, comma-separated; only the first is used here)
+det.setInputSize((ref_img.shape[1], ref_img.shape[0])); _, fs = det.detect(ref_img)
 ref = rec.feature(rec.alignCrop(ref_img, fs[0])) if fs is not None else None; print('reference ok', ref is not None)
 rows = [r for r in csv.DictReader(open(os.environ['MONTAGE_SOURCES_CSV'])) if r['verdict'] == '是我'][SHARD::NSH]
 out = {}

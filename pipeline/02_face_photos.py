@@ -7,9 +7,10 @@ MFINAL = os.environ.get('MONTAGE_FINAL', os.path.join(MOUT, 'opening_4k.mp4'))
 import json, cv2, numpy as np, os, sys, subprocess, glob
 ROOT = MROOT; SH, NSH = int(sys.argv[1]), int(sys.argv[2])
 det = cv2.FaceDetectorYN.create(ROOT + '/work/models/yunet.onnx', '', (320, 320), 0.6, 0.3, 500); rec = cv2.FaceRecognizerSF.create(ROOT + '/work/models/sface.onnx', '')
-ref_img = cv2.imread(os.environ['MONTAGE_REF_FACE'])   # one clear frontal photo of the person to keep; det.setInputSize((ref_img.shape[1], ref_img.shape[0])); _, fs = det.detect(ref_img); ref = rec.feature(rec.alignCrop(ref_img, fs[0]))
+ref_img = cv2.imread(os.environ['MONTAGE_REF_FACE'].split(',')[0])   # one clear frontal photo of the person to keep (u3 takes several, comma-separated; only the first is used here)
+det.setInputSize((ref_img.shape[1], ref_img.shape[0])); _, fs = det.detect(ref_img); ref = rec.feature(rec.alignCrop(ref_img, fs[0]))
 files = sorted(f for f in glob.glob(os.environ.get('MONTAGE_PHOTOS', 'photos') + '/*') if f.lower().endswith(('.jpg', '.jpeg')))[SH::NSH]
-out = {}
+out = {}; os.makedirs(ROOT + '/assets/open_photos', exist_ok=True)
 for fp in files:
     im = cv2.imread(fp)
     if im is None: continue

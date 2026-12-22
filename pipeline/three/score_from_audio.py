@@ -29,6 +29,6 @@ for i in range(win, len(bass)):
     if bass[i] > 0.75 and bass[i - win:i].mean() < 0.35 and (not drops or i / fps - drops[-1] > 4.0): drops.append(round(i / fps - lead, 3))
 strong = [h['t'] for h in hits if h['s'] >= 0.6]
 n = int(round(dur * fps))
-sec = [{'t': 0.0}] + [{'t': d} for d in drops]
+sec = [{'t': 0.0}] + [{'t': d} for d in drops]; os.makedirs(MROOT + '/work/three/scores', exist_ok=True)
 json.dump({'job': job, 'fps': fps, 'n': n, 'dur': round(dur, 4), 'w': 1080, 'h': 1920, 'bpm': float(np.atleast_1d(tempo)[0]), 'hits': hits, 'beats': [round(b - lead, 4) for b in bt], 'strong': strong, 'drops': drops, 'sections': sec, 'rms': [round(v, 3) for v in rms[:n]], 'bass': [round(v, 3) for v in bass[:n]], 'seed': 1}, open(MROOT + f'/work/three/scores/{job}.json', 'w'))
 print(job, 'dur %.1f bpm %.1f hits %d strong %d drops %s' % (dur, float(np.atleast_1d(tempo)[0]), len(hits), len(strong), drops))

@@ -6,6 +6,7 @@ MFINAL = os.environ.get('MONTAGE_FINAL', os.path.join(MOUT, 'opening_4k.mp4'))
 import json, glob, subprocess, random, os
 import numpy as np, cv2
 C = MROOT; O = XROOT + '/data'; FINAL = MFINAL
+for d in ('sq', 'vers'): os.makedirs(f'{O}/{d}', exist_ok=True)
 if not os.path.exists(O + '/sq/01000.jpg'):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', FINAL, '-vf', 'fps=30,crop=2160:2160:840:0,scale=1080:1080:flags=lanczos', '-q:v', '2', '-start_number', '0', O + '/sq/%05d.jpg'])
 print('sq', len(os.listdir(O + '/sq')))

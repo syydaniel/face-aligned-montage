@@ -3,6 +3,7 @@ MROOT = os.environ.get('MONTAGE_ROOT', os.path.abspath('.'))          # working 
 XROOT = os.environ.get('EXPLAINER_ROOT', os.path.abspath('.'))        # working dir of the explainer
 MOUT = os.environ.get('MONTAGE_OUT', os.path.join(MROOT, 'out'))
 MFINAL = os.environ.get('MONTAGE_FINAL', os.path.join(MOUT, 'opening_4k.mp4'))
+import glob, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 F = (glob.glob('/System/Library/AssetsV2/*/*/AssetData/PingFang.ttc') + ['/System/Library/Fonts/PingFang.ttc'])[0]
 idx = {}
@@ -14,7 +15,9 @@ def font(style, size):
         if k.startswith('PingFang SC') and k.endswith(style): return ImageFont.truetype(F, size, index=i)
     return ImageFont.truetype(F, size, index=0)
 R = XROOT; BG = (11, 10, 9); ACC = (255, 154, 60); ACC2 = (255, 197, 138); TX = (242, 236, 227); DIM = (150, 142, 131)
-face = Image.open(R + '/data/sq/00507.jpg').convert('RGB')    # 16.9 s
+SQ = f'{R}/data/sq/{int(sys.argv[1]) if len(sys.argv) > 1 else 507:05d}.jpg'    # frame number at 30 fps; 507 = 16.9 s of the author's opening
+if not os.path.exists(SQ): sys.exit(f'没有 {SQ}：先跑 prep2.py，再挑一帧正脸，python explainer/cover_en.py <帧号>')
+face = Image.open(SQ).convert('RGB'); os.makedirs(R + '/cover', exist_ok=True)
 def fontE(style, size):
     import glob as _g
     p = '/System/Library/Fonts/HelveticaNeue.ttc'; names = {'Bold': 1, 'Medium': 10, 'Regular': 0}

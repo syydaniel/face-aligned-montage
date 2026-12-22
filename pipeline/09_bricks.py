@@ -9,7 +9,7 @@ sys.argv = ['x']; ROOT = MROOT
 src = open(os.path.join(os.environ.get('MONTAGE_PIPELINE', os.path.dirname(os.path.abspath(__file__))), '06_edl.py')).read(); g = {}; exec(src[:src.index('# ---- pool with quality gate ----')], g)
 LM, TARGET, fit, fa = g['LM'], g['TARGET'], g['fit'], g['fa']; TW, TH = 3840, 2160
 QA = json.load(open(ROOT + '/work/pool_qa.json')); GAIN = json.load(open(ROOT + '/work/pool_gain.json'))
-KEYS6 = ['eyeR', 'eyeL', 'nose', 'mouthR', 'mouthL', 'chin']; out = []; k = 0.5
+KEYS6 = ['eyeR', 'eyeL', 'nose', 'mouthR', 'mouthL', 'chin']; out = []; k = 0.5; os.makedirs(ROOT + '/assets/open_bricks', exist_ok=True)
 for key, e in LM.items():
     q = QA.get(key); err = q['err'] if isinstance(q, dict) else 999
     if err > 40 or e['yaw'] is None or abs(e['yaw']) > 14 or abs(e['pitch']) > 14: continue

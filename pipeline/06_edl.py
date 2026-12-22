@@ -208,4 +208,5 @@ flash = sorted(set([fr(h) for h, s in HITS if s >= 0.6 and h >= DROP - 0.3] + [f
 pulse = sorted(set(fr(b) for b in BEATS if b < DROP - 0.3))   # warm low-opacity pulse instead of white flashes in the build
 json.dump(dict(t0=0.0, dur=DUR, drop=DROP, items=items, flash=flash, pulse=pulse, template={k: [float(x) for x in TARGET[k]] for k in TARGET}), open(MROOT + '/work/open_cutlist.json', 'w'), ensure_ascii=False)
 res = [i['res'] for i in items if i['track'] == 1 and 'res' in i]
+print('final hit %.4f (the argument for 10_wall.py)' % tF)
 print('landmarks', len(LM), 'pool after pose gate', len(pool), 'items', len(items), 'tracks', dict(collections.Counter(i['track'] for i in items)), 'fit residual px mean %.1f max %.1f' % (np.mean(res), np.max(res)), 'distinct', len(set(i.get('cid') for i in items if 'cid' in i)))
