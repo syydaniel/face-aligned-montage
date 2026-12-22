@@ -1,35 +1,18 @@
 # Face-Aligned Montage · 人脸对齐快剪工具链
 
 <!-- series:head 由 syydaniel/skills 生成，请到那边改 -->
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/syydaniel/syydaniel/main/assets/banner/face-aligned-montage-dark.svg"><img src="https://raw.githubusercontent.com/syydaniel/syydaniel/main/assets/banner/face-aligned-montage-light.svg" width="100%" alt="人脸对齐快剪：按音乐节拍剪人脸，眼睛位置不动"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/syydaniel/syydaniel/main/assets/banner/face-aligned-montage-dark.svg"><img src="https://raw.githubusercontent.com/syydaniel/syydaniel/main/assets/banner/face-aligned-montage-light.svg" width="100%" alt="人脸对齐快剪：几百张脸按节拍剪，眼睛位置不动"></picture>
 <!-- /series:head -->
 
-把同一个人的几百段自拍视频和照片，按音乐节拍快速剪在一起，眼睛、鼻尖、嘴角和下巴始终停在画面的同一个位置。剪辑由脚本在 DaVinci Resolve 里完成，结尾是砖墙碎裂、留白、粒子重聚、虫洞穿越和中英文标题。
+我想给自己的视频剪一个开头，翻出来 88 段视频和 254 张照片，跟着鼓点飞快地切，脸要一直钉在画面中间，怎么换都不动。
 
-仓库里还有另一套流程，用来做 4 分钟左右的竖屏讲解视频，介绍上面这段开场是怎么做出来的。画面用 canvas 逐帧渲染，配音和配乐用本机模型生成。
+真做起来，偏头的、闭眼的、嘴张太大的全得刷掉，最后只剩 40 个能用。就靠这 40 个切了 202 刀，三十多秒，眼睛的位置前后差十几个像素。结尾有一面砖墙碎掉，镜头钻进虫洞，标题出来。时间线是脚本在 DaVinci Resolve 里搭的，没有手动剪。
 
-这里有代码、教程、分析、提示词，还有我公开的派生数据：关键点、剪辑表、素材清单、节拍、合成音色、生成的配乐和配音，都在 [dataset/](dataset/)。原始照片和视频不在里面，由它们导出的图片和帧也不在，你需要用自己的素材跑。
+后来我又做了一条 4 分多钟的竖屏视频，讲这个开头是怎么做的，那一套流程也在仓库里。
+
+素材是我自己的照片，就不放出来了，你得准备自己的。关键点、剪辑表、节拍和配乐在 [dataset/](dataset/) 里，可以拿去看看结构。
 
 [English summary](#english-summary)
-
-<!-- series:card 由 syydaniel/skills 生成，请到那边改 -->
-| 一眼看懂 | |
-| --- | --- |
-| 什么时候用 | 有几百段自己的视频和照片，想做一条同一张脸的卡点快剪 |
-| 什么时候用别的 | 画面要卡旁白的字，不是卡鼓点，用[卡字](https://github.com/syydaniel/kazi) |
-| 装好以后这样说 | 「用人脸对齐快剪，把这个文件夹做成一条开场」 |
-| 要准备什么 | DaVinci Resolve、Python、你自己的素材 |
-| 什么电脑 | Mac |
-| 看视频 | [B 站主页](https://space.bilibili.com/437321627) |
-
-装它，或者更新它（装过的会更新到最新版，你的配置不会动）：
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/syydaniel/skills/main/install.sh | bash -s -- face-aligned-montage
-```
-
-<sub>**Face-Aligned Montage.** Cuts hundreds of clips and photos of one face to the beat, with the eyes kept in the same spot. Needs: DaVinci Resolve, Python and your own footage. Runs on: Mac.</sub>
-<!-- /series:card -->
 
 ## 做出来是什么样
 
@@ -37,7 +20,6 @@ curl -fsSL https://raw.githubusercontent.com/syydaniel/skills/main/install.sh | 
 |---|---|
 | 成片 | 4K 16:9，60 fps，33.8 秒 |
 | 原始素材 | 88 段视频 + 254 张照片 |
-| 过了全部门槛的素材 | 40 个 |
 | 剪切数 | 202 刀（另有 28 个画中画层） |
 | 眼睛位置偏差 | 4K 画面中位数 12 到 18 像素 |
 | 时间线 | 232 个片段，9 条视频轨，全部脚本生成 |
@@ -110,7 +92,7 @@ cp config.example.env .env && $EDITOR .env  # 填好下面这些路径
 
 ## Claude Code 插件：skill + agent
 
-仓库本身是一个 Claude Code 插件市场，带两个 skill 和两个 agent：
+这个仓库本身就是一个 Claude Code 插件市场，里面有两个 skill 和两个 agent：
 
 | 名称 | 类型 | 用途 |
 |---|---|---|
@@ -147,21 +129,17 @@ docs/                  教程、分析、提示词、合规
 - 公开的派生数据（`dataset/`）里路径都改成了相对路径，视频库总索引里的地点、行程字段没有放。
 - 代码里的个人路径都换成了环境变量。
 - 用到的模型都是公开模型，许可见 [01 技术栈](docs/01_技术栈.md#模型和许可)。
-- `.gitignore` 默认挡住 `work/ assets/ cache/ out/ data/ frames/` 和常见媒体格式，防止误提交。
-- 身份过滤会丢掉同框有其他人脸的照片，避免别人出现在成片里。
+- `.gitignore` 默认会挡住 `work/ assets/ cache/ out/ data/ frames/` 和常见的媒体格式，免得不小心提交上去。
+- 如果照片里还有别人的脸，这张照片会被丢掉，所以成片里不会出现别人。
 
 ## 致谢
 
 MediaPipe Face Landmarker、OpenCV YuNet / SFace、BiRefNet（经 rembg）、ACE-Step 1.5、Qwen3-TTS（mlx-audio）、Whisper large-v3-turbo（mlx-whisper）、librosa、three.js、Playwright、DaVinci Resolve Studio 脚本 API。
 
-工程由作者主导，和 Claude Code 协作完成：创作判断和取舍是作者做的，AI 负责写代码、算数据、跑渲染。
+这个工程是我和 Claude Code 一起做的，怎么剪、留哪些由我来定，代码主要是它写的。
 
 <!-- series:foot 由 syydaniel/skills 生成，请到那边改 -->
-## 搭着用
-
-- **[开口](https://github.com/syydaniel/kaikou)**：仓库里还带一条做竖屏幕后讲解的流程，配音可以换成开口做的。
-
-<sub>同系列：写稿和声音 [人味](https://github.com/syydaniel/renwei) · [开口](https://github.com/syydaniel/kaikou) · [声音克隆傻瓜包](https://github.com/syydaniel/shaguokelong-qwen-tts)；画面 [卡字](https://github.com/syydaniel/kazi) · [真实感开关](https://github.com/syydaniel/zhenshi-kaiguan) · [小卡](https://github.com/syydaniel/xiaoka)；音乐和卡点 [曲风环游](https://github.com/syydaniel/qufeng-huanyou) · [地理线作曲](https://github.com/syydaniel/dilixian-zuoqu) · 人脸对齐快剪；整条流程 [套娃](https://github.com/syydaniel/taowa) · [剧组](https://github.com/syydaniel/juzu) · [对话变技能](https://github.com/syydaniel/duihua-bian-jineng)。拿不准用哪个，看[怎么选](https://github.com/syydaniel/skills#怎么选)。</sub>
+我做视频用的其他 skill 都放在[这里](https://github.com/syydaniel/skills)。
 <!-- /series:foot -->
 
 ## License
