@@ -1,5 +1,9 @@
 # Face-Aligned Montage · 人脸对齐快剪工具链
 
+<!-- series:head 由 syydaniel/skills 生成，请到那边改 -->
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/syydaniel/syydaniel/main/assets/banner/face-aligned-montage-dark.svg"><img src="https://raw.githubusercontent.com/syydaniel/syydaniel/main/assets/banner/face-aligned-montage-light.svg" width="100%" alt="人脸对齐快剪：几百张照片卡着拍子切，眼睛不挪位"></picture>
+<!-- /series:head -->
+
 > 两百多张脸，眼睛没挪过地方。
 
 把几百段自拍视频和照片里的同一张脸，按音乐节拍快切，五官（眼睛、鼻尖、嘴角、下巴）始终钉在画面同一个位置。剪辑在 DaVinci Resolve 里由脚本搭建，结尾是砖墙碎裂、留白、粒子重聚、虫洞穿越和中英文标题。
@@ -9,6 +13,25 @@
 **这里有代码、教程、分析、提示词，以及作者公开的派生数据**（关键点、剪辑表、素材清单、节拍、合成音色、生成的配乐和配音，见 [dataset/](dataset/)）。**不含**任何原始照片和视频，也不含由它们导出的图片或帧。你需要用自己的素材跑。
 
 [English summary](#english-summary)
+
+<!-- series:card 由 syydaniel/skills 生成，请到那边改 -->
+| 一眼看懂 | |
+| --- | --- |
+| 什么时候用 | 有几百段自己的视频和照片，想做一条同一张脸的卡点快剪 |
+| 什么时候用别的 | 画面要卡旁白的字，不是卡鼓点，用[卡字](https://github.com/syydaniel/kazi) |
+| 装好以后这样说 | 「用人脸对齐快剪，把这个文件夹做成一条开场」 |
+| 要准备什么 | DaVinci Resolve、Python、你自己的素材 |
+| 什么电脑 | Mac |
+| 看视频 | [B 站主页](https://space.bilibili.com/437321627) |
+
+装它，或者更新它（已经装过的会更新到最新，你自己的配置不会动）：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/syydaniel/skills/main/install.sh | bash -s -- face-aligned-montage
+```
+
+<sub>**Face-Aligned Montage.** Cuts hundreds of photos and clips to the beat with the eyes pinned in place. Needs: DaVinci Resolve, Python and your own footage. Runs on: Mac.</sub>
+<!-- /series:card -->
 
 ## 做出来是什么样
 
@@ -134,6 +157,14 @@ docs/                  教程、分析、提示词、合规
 MediaPipe Face Landmarker、OpenCV YuNet / SFace、BiRefNet（经 rembg）、ACE-Step 1.5、Qwen3-TTS（mlx-audio）、Whisper large-v3-turbo（mlx-whisper）、librosa、three.js、Playwright、DaVinci Resolve Studio 脚本 API。
 
 工程由作者主导，和 Claude Code 协作完成：创作判断和取舍是作者做的，AI 负责写代码、算数据、跑渲染。
+
+<!-- series:foot 由 syydaniel/skills 生成，请到那边改 -->
+## 搭着用
+
+- **[开口](https://github.com/syydaniel/kaikou)**：仓库里还带一条做竖屏幕后讲解的流程，配音可以换成开口做的。
+
+<sub>同系列：写稿和声音 [人味](https://github.com/syydaniel/renwei) · [开口](https://github.com/syydaniel/kaikou) · [声音克隆傻瓜包](https://github.com/syydaniel/shaguokelong-qwen-tts)；画面 [卡字](https://github.com/syydaniel/kazi) · [真实感开关](https://github.com/syydaniel/zhenshi-kaiguan) · [小卡](https://github.com/syydaniel/xiaoka)；音乐和卡点 [曲风环游](https://github.com/syydaniel/qufeng-huanyou) · [地理线作曲](https://github.com/syydaniel/dilixian-zuoqu) · 人脸对齐快剪；整条流程 [套娃](https://github.com/syydaniel/taowa) · [剧组](https://github.com/syydaniel/juzu) · [对话变技能](https://github.com/syydaniel/duihua-bian-jineng)。拿不准用哪个，看[怎么选](https://github.com/syydaniel/skills#怎么选)。</sub>
+<!-- /series:foot -->
 
 ## License
 
